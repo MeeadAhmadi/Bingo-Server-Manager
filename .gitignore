@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environment secrets
+.env.*
+!.env.example
+
+# SSH keys and credentials
+*.pem
+*.key
+id_rsa
+id_ed25519
+secrets/
+credentials.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+
+# HashiCorp Vault
+.vault-token
+vault-data/
+vault-init.json
+
+# Kubernetes
+.kube/
+kubeconfig
+kubeconfig.yaml
+
+# Ansible
+.vault_pass
+*.retry
+

@@ -1,54 +1,126 @@
-Bingo Server Manager
+# BINGO | Server Manager
 
-Bingo is a free Linux server management and monitoring application built as a personal DevOps engineering project.
+BINGO is a free, self-hosted Linux server management and
+monitoring application, built as a personal DevOps project.
 
-The goal is to manage multiple Linux servers from a single dashboard without relying on commercial monitoring platforms.
+The goal is to manage, monitor and troubleshoot Linux servers
+from a single interface while keeping data and infrastructure
+under the user's control.
 
-Features
+## Features
 
-* SSH-based server management
-* 24/7 CPU, RAM, disk and network monitoring
-* Server availability and uptime tracking
-* Monitoring history and alerts
-* Agent-based and agentless monitoring
-* Windows desktop application with future Android and iOS support
+- SSH-based server management
+- 24/7 resource and availability monitoring
+- CPU, memory, disk and network statistics
+- Process monitoring and system logs
+- Alerts and rule-based diagnostics
+- Backup and recovery management
+- Secure authentication with 2FA and CAPTCHA
+- Agent-based and agentless monitoring
 
-Tech Stack
+These features are being developed incrementally.
 
-Layer	Technologies
-Backend	Python, FastAPI
-Database	PostgreSQL, SQLAlchemy, Alembic
-Desktop	PySide6, PyInstaller
-Containers	Docker, Docker Compose, GHCR
-CI/CD	GitHub Actions, Pytest
-Infrastructure	Terraform, Ansible
-Orchestration	Kubernetes, K3s, Helm
-Monitoring	Prometheus, Grafana, Loki, Alloy, Alertmanager
-Security	HashiCorp Vault, Trivy, Gitleaks
-Load Testing	k6
+## Architecture
 
-Development Status
+BINGO follows a self-hosted-first architecture.
 
-* [x]	FastAPI backend foundation
-* [x]	Docker and Docker Compose
-* [x]	Automated CI pipeline
-* [x]	Private container registry
-* [x]	PostgreSQL integration
-* [x]	Health checks and database failure handling
-* [ ]	Database models and migrations
-* [ ]	Authentication and SSH management
-* [ ]	Monitoring and alerting
-* [ ]	Windows desktop application
-* [ ]	Infrastructure automation and Kubernetes
-* [ ]	Load testing
-* [ ]	Mobile applications
+Users deploy the backend on their own infrastructure.
+Monitoring continues independently of client applications,
+as long as the backend and network remain available.
 
-Design Targets
+Logs, metrics, configurations and credentials remain
+on user-controlled infrastructure by default.
 
-Designed for horizontal scaling, with a target capacity of 1,000 users, 100 concurrent users and 3,000 monitored servers. These targets have not yet been validated through load testing.
+Cloudflare Tunnel and Zero Trust Access are planned
+for optional secure remote access.
 
-About
+## Supported Platforms (Planned)
 
-Developed by Mohammad Ahmadi as a non-commercial project focused on practical DevOps, infrastructure automation and reliability engineering.
+- Web Browser
+- iOS PWA
+- Windows EXE
 
-AI-assisted development with manual testing. Not independently security-audited.
+Other desktop and mobile platforms are deferred.
+
+## Tech Stack
+
+### Current Foundation
+
+- Python, FastAPI
+- PostgreSQL, SQLAlchemy
+- Docker, Docker Compose
+- GitHub Actions, GHCR
+- Pytest
+
+### Planned & Under Evaluation
+
+- React, TypeScript, Vite, Tailwind CSS
+- Tauri 2
+- Alembic, Paramiko
+- Terraform, Ansible
+- Kubernetes, K3s, Helm
+- Prometheus, Grafana
+- Loki, Alloy, Alertmanager
+- HashiCorp Vault
+- Cloudflare Tunnel, Zero Trust, Turnstile
+- Trivy, Gitleaks
+- k6
+
+## Development Status
+
+- [x] FastAPI backend foundation
+- [x] Docker containerization
+- [x] Docker Compose
+- [x] GitHub Actions CI pipeline
+- [x] GitHub Container Registry
+- [x] PostgreSQL integration
+- [x] Persistent database storage
+- [x] API health checks
+- [x] Database failure handling
+- [ ] Database recovery validation
+- [ ] Database migrations
+- [ ] Authentication and access control
+- [ ] SSH and server management
+- [ ] Monitoring and observability
+- [ ] Frontend and PWA
+- [ ] Windows application
+- [ ] Secure self-hosted deployment
+- [ ] Infrastructure automation
+- [ ] Kubernetes deployment
+- [ ] Security and load testing
+
+## Security
+
+Planned security measures include:
+
+- Password hashing with Argon2id
+- Two-factor authentication and email OTP
+- CAPTCHA and rate limiting
+- SSH host key verification
+- Secure credential storage
+- Network isolation
+- Dependency and container scanning
+- Optional Cloudflare DDoS protection
+
+## Project Principles
+
+- Free and non-commercial
+- Self-hosted first
+- User-owned data
+- No subscriptions or premium features
+- No mandatory external AI services
+- Practical implementation over theoretical demonstrations
+
+## Author
+
+Mohammad Ahmadi
+
+Personal engineering project focused on Software Engineering,
+DevOps, DevSecOps and Site Reliability Engineering.
+
+Developed with AI assistance, human oversight and manual testing.
+
+Currently under active development.
+Not production-ready or independently security-audited.
+
+License: Pending.

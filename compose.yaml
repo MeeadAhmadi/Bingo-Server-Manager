@@ -6,3 +6,30 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     restart: unless-stopped
+    environment:
+      POSTGRES_HOST: database
+      POSTGRES_DB: bingo
+      POSTGRES_USER: bingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password is required}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bingo
+      POSTGRES_USER: bingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bingo", "-d", "bingo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
